@@ -1,45 +1,48 @@
 package io.github.isadorabello.bffagendador.infrastructure.client;
 
-import io.github.isadorabello.bffagendador.business.dto.EnderecoDTO;
-import io.github.isadorabello.bffagendador.business.dto.TelefoneDTO;
-import io.github.isadorabello.bffagendador.business.dto.UsuarioDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.EnderecoRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.LoginRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.TelefoneRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.UsuarioRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.out.EnderecoResponseDTO;
+import io.github.isadorabello.bffagendador.business.dto.out.TelefoneResponseDTO;
+import io.github.isadorabello.bffagendador.business.dto.out.UsuarioResponseDTO;
 import org.springframework.cloud.openfeign.FeignClient;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @FeignClient(name = "usuario", url = "${usuario.url}")
 public interface UsuarioClient {
 
     @GetMapping
-    UsuarioDTO buscaUsuarioPorEmail(@RequestParam("email") String email,
-                                    @RequestHeader("Authorization") String token);
+    UsuarioResponseDTO buscaUsuarioPorEmail(@RequestParam("email") String email,
+                                            @RequestHeader("Authorization") String token);
 
     @PostMapping
-    UsuarioDTO salvaUsuario(@RequestBody UsuarioDTO dto);
+    UsuarioResponseDTO salvaUsuario(@RequestBody UsuarioRequestDTO dto);
 
     @PostMapping("/login")
-    String login(@RequestBody UsuarioDTO usuarioDTO) ;
+    String login(@RequestBody LoginRequestDTO usuarioDTO) ;
 
     @DeleteMapping("/{email}")
     void deletaUsuarioPorEmail(@PathVariable String email,
                                @RequestHeader("Authorization") String token);
 
     @PutMapping
-    UsuarioDTO atualizarUsuario (@RequestHeader("Authorization") String token, @RequestBody UsuarioDTO dto);
+    UsuarioResponseDTO atualizarUsuario (@RequestHeader("Authorization") String token, @RequestBody UsuarioRequestDTO dto);
 
     @PutMapping("/telefone")
-    TelefoneDTO atualizarTelefone (@RequestParam("id") Long id, @RequestBody TelefoneDTO dto,
-                                   @RequestHeader("Authorization") String token);
+    TelefoneResponseDTO atualizarTelefone (@RequestParam("id") Long id, @RequestBody TelefoneRequestDTO dto,
+                                           @RequestHeader("Authorization") String token);
 
     @PutMapping("/endereco")
-    EnderecoDTO atualizarEndereco (@RequestParam("id") Long id, @RequestBody EnderecoDTO dto,
-                                   @RequestHeader("Authorization") String token);
+    EnderecoResponseDTO atualizarEndereco (@RequestParam("id") Long id, @RequestBody EnderecoRequestDTO dto,
+                                           @RequestHeader("Authorization") String token);
 
     @PostMapping("/endereco")
-    EnderecoDTO salvaEndereco(@RequestHeader("Authorization") String token, @RequestBody EnderecoDTO dto);
+    EnderecoResponseDTO salvaEndereco(@RequestHeader("Authorization") String token, @RequestBody EnderecoRequestDTO dto);
 
 
     @PostMapping("/telefone")
-    TelefoneDTO salvaTelefone(@RequestHeader("Authorization") String token, @RequestBody TelefoneDTO dto);
+    TelefoneResponseDTO salvaTelefone(@RequestHeader("Authorization") String token, @RequestBody TelefoneRequestDTO dto);
 
 }

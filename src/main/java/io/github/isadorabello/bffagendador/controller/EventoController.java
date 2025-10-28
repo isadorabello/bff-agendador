@@ -1,6 +1,7 @@
 package io.github.isadorabello.bffagendador.controller;
 
-import io.github.isadorabello.bffagendador.business.dto.EventoDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.EventoRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.out.EventoResponseDTO;
 import io.github.isadorabello.bffagendador.business.service.EventoService;
 import io.github.isadorabello.bffagendador.infrastructure.enums.StatusEventoEnum;
 import io.github.isadorabello.bffagendador.infrastructure.security.SecurityConfig;
@@ -29,7 +30,7 @@ public class EventoController {
     @Operation(summary = "Salva eventos de Usuários", description = "Cria um novo evento")
     @ApiResponse(responseCode = "200", description = "Evento salvo com sucesso")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
-    public ResponseEntity<EventoDTO> salvarEvento(@RequestHeader(name = "Authorization", required = false) String token, @RequestBody EventoDTO dto){
+    public ResponseEntity<EventoResponseDTO> salvarEvento(@RequestHeader(name = "Authorization", required = false) String token, @RequestBody EventoRequestDTO dto){
         return ResponseEntity.ok(service.salvarEvento(dto, token));
     }
 
@@ -38,7 +39,7 @@ public class EventoController {
     @ApiResponse(responseCode = "200", description = "Eventos encontradas")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
-    public ResponseEntity<List<EventoDTO>> buscarEventoPorPeriodo(
+    public ResponseEntity<List<EventoResponseDTO>> buscarEventoPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicial,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataFinal,
             @RequestHeader(name = "Authorization", required = false) String token){
@@ -52,7 +53,7 @@ public class EventoController {
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "403", description = "Email não encontrado")
     @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
-    public ResponseEntity<List<EventoDTO>> buscarEventoPorEmail(@RequestHeader(name = "Authorization", required = false) String token){
+    public ResponseEntity<List<EventoResponseDTO>> buscarEventoPorEmail(@RequestHeader(name = "Authorization", required = false) String token){
         return ResponseEntity.ok(service.buscarEventoPorEmail(token));
     }
 
@@ -74,9 +75,9 @@ public class EventoController {
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "403", description = "Evento id não encontrado")
     @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
-    public ResponseEntity<EventoDTO> atualizarStatusEventoPorId(@RequestParam("id") String id,
-                                                                @RequestParam("status") StatusEventoEnum status,
-                                                                @RequestHeader(name = "Authorization", required = false) String token){
+    public ResponseEntity<EventoResponseDTO> atualizarStatusEventoPorId(@RequestParam("id") String id,
+                                                                        @RequestParam("status") StatusEventoEnum status,
+                                                                        @RequestHeader(name = "Authorization", required = false) String token){
         return ResponseEntity.ok(service.atualizarStatusEventoPorId(status, id, token));
     }
 
@@ -86,9 +87,9 @@ public class EventoController {
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "403", description = "Evento id não encontrado")
     @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
-    public ResponseEntity<EventoDTO> atualizarEventoPorId(@RequestParam("id") String id,
-                                                          @RequestBody EventoDTO dto,
-                                                          @RequestHeader(name = "Authorization", required = false) String token){
+    public ResponseEntity<EventoResponseDTO> atualizarEventoPorId(@RequestParam("id") String id,
+                                                                  @RequestBody EventoRequestDTO dto,
+                                                                  @RequestHeader(name = "Authorization", required = false) String token){
         return ResponseEntity.ok(service.atualizarEventoPorId(dto, id, token));
     }
 

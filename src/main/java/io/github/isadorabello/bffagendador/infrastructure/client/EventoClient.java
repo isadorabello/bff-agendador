@@ -1,6 +1,7 @@
 package io.github.isadorabello.bffagendador.infrastructure.client;
 
-import io.github.isadorabello.bffagendador.business.dto.EventoDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.EventoRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.out.EventoResponseDTO;
 import io.github.isadorabello.bffagendador.infrastructure.enums.StatusEventoEnum;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -13,24 +14,24 @@ import java.util.List;
 public interface EventoClient {
 
     @PostMapping
-    EventoDTO salvarEvento(@RequestHeader("Authorization") String token, @RequestBody EventoDTO dto);
+    EventoResponseDTO salvarEvento(@RequestHeader("Authorization") String token, @RequestBody EventoRequestDTO dto);
 
     @GetMapping("/all")
-    List<EventoDTO> buscarEventoPorPeriodo(
+    List<EventoResponseDTO> buscarEventoPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicial,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataFinal,
             @RequestHeader("Authorization") String token);
 
     @GetMapping
-    List<EventoDTO> buscarEventoPorEmail(@RequestHeader("Authorization") String token);
+    List<EventoResponseDTO> buscarEventoPorEmail(@RequestHeader("Authorization") String token);
 
 
     @DeleteMapping
     void deletarEventoPorId(@RequestParam("id") String id, @RequestHeader("Authorization") String token);
 
     @PatchMapping
-    EventoDTO atualizarStatusEventoPorId(@RequestParam("id") String id, @RequestParam("status") StatusEventoEnum status, @RequestHeader("Authorization") String token);
+    EventoResponseDTO atualizarStatusEventoPorId(@RequestParam("id") String id, @RequestParam("status") StatusEventoEnum status, @RequestHeader("Authorization") String token);
 
     @PutMapping
-    EventoDTO atualizarEventoPorId(@RequestParam("id") String id, @RequestBody EventoDTO dto, @RequestHeader("Authorization") String token);
+    EventoResponseDTO atualizarEventoPorId(@RequestParam("id") String id, @RequestBody EventoRequestDTO dto, @RequestHeader("Authorization") String token);
 }

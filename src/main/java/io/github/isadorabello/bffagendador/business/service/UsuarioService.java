@@ -1,8 +1,12 @@
 package io.github.isadorabello.bffagendador.business.service;
 
-import io.github.isadorabello.bffagendador.business.dto.EnderecoDTO;
-import io.github.isadorabello.bffagendador.business.dto.TelefoneDTO;
-import io.github.isadorabello.bffagendador.business.dto.UsuarioDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.EnderecoRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.LoginRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.TelefoneRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.in.UsuarioRequestDTO;
+import io.github.isadorabello.bffagendador.business.dto.out.EnderecoResponseDTO;
+import io.github.isadorabello.bffagendador.business.dto.out.TelefoneResponseDTO;
+import io.github.isadorabello.bffagendador.business.dto.out.UsuarioResponseDTO;
 import io.github.isadorabello.bffagendador.infrastructure.client.UsuarioClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -13,11 +17,11 @@ public class UsuarioService {
 
     private final UsuarioClient client;
 
-    public UsuarioDTO salvaUsuario (UsuarioDTO dto){
+    public UsuarioResponseDTO salvaUsuario (UsuarioRequestDTO dto){
         return client.salvaUsuario(dto);
     }
 
-    public UsuarioDTO buscarUsuarioPorEmail (String email, String token){
+    public UsuarioResponseDTO buscarUsuarioPorEmail (String email, String token){
         return client.buscaUsuarioPorEmail(email, token);
     }
 
@@ -26,27 +30,27 @@ public class UsuarioService {
     }
 
 
-    public String autenticarUsuario(UsuarioDTO usuarioDTO) {
+    public String autenticarUsuario(LoginRequestDTO usuarioDTO) {
         return client.login(usuarioDTO);
     }
 
-    public UsuarioDTO atualizaUsuario(String token, UsuarioDTO dto){
+    public UsuarioResponseDTO atualizaUsuario(String token, UsuarioRequestDTO dto){
         return client.atualizarUsuario(token, dto);
     }
 
-    public EnderecoDTO atualizarEndereco (Long id, EnderecoDTO dto, String token){
+    public EnderecoResponseDTO atualizarEndereco (Long id, EnderecoRequestDTO dto, String token){
         return  client.atualizarEndereco(id, dto, token);
     }
 
-    public TelefoneDTO atualizarTelefone (Long id, TelefoneDTO dto, String token){
+    public TelefoneResponseDTO atualizarTelefone (Long id, TelefoneRequestDTO dto, String token){
         return  client.atualizarTelefone(id, dto, token);
     }
 
-    public TelefoneDTO salvarTelefone(String token, TelefoneDTO dto){
+    public TelefoneResponseDTO salvarTelefone(String token, TelefoneRequestDTO dto){
         return client.salvaTelefone(token, dto);
     }
 
-    public EnderecoDTO salvarEndereco(String token, EnderecoDTO dto){
+    public EnderecoResponseDTO salvarEndereco(String token, EnderecoRequestDTO dto){
         return client.salvaEndereco(token, dto);
     }
 }
